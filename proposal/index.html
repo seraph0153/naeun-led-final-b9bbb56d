@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>나은필병원 전광판 15분 영상 제안서</title>
+<meta name="description" content="같은 15분, 두 가지 슬로건. 두 영상을 나란히 보고 비교할 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="나은필병원 전광판 15분 영상 제안서">
+<meta property="og:description" content="같은 15분, 두 가지 슬로건. 두 영상을 나란히 보고 비교할 수 있습니다.">
+<meta property="og:image" content="https://seraph0153.github.io/naeun-led-final-b9bbb56d/proposal/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&display=swap">
+<style>
+/* 전광판 테두리의 남색을 글자색으로, 병원 로고의 파랑은 '지금 고른 것'에만 쓴다 */
+:root{
+  color-scheme:light;
+  --paper:#ffffff; --sky:#eef1f2; --ink:#17263f; --ink-2:#4a5a72; --line:#d8dfe5;
+  --rim:#203458; --blue:#1f70a3; --green:#61af8c; --cell:#c3d0dc;
+  --serif:'Noto Serif KR','AppleMyungjo','Batang',serif;
+  --sans:'Pretendard Variable','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --gap:clamp(16px,2.4vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:1.18}
+h2{font-size:clamp(27px,3.4vw,42px);line-height:1.32}
+h3{font-size:19px;line-height:1.45;margin:0;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+.lead{max-width:40em;text-wrap:pretty;color:var(--ink-2);margin-top:20px}
+section{padding-block:clamp(56px,8vw,104px)}
+section+section{border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.top{display:flex;justify-content:space-between;gap:16px;padding-block:22px;font-size:15px;color:var(--ink-2)}
+.top b{color:var(--ink);font-weight:700}
+.hero{padding-block:clamp(36px,6vw,76px) clamp(28px,4vw,44px)}
+
+/* 나란히 보기 */
+.watch{background:var(--sky);border-block:1px solid var(--line);padding-block:clamp(24px,3.4vw,40px) clamp(32px,4vw,52px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--rim);border-radius:8px;overflow:hidden;background:var(--paper)}
+.seg button{font:600 16px/1 var(--sans);color:var(--rim);background:none;border:0;padding:14px 18px;min-height:46px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rim)}
+.seg button[aria-pressed=true]{background:var(--rim);color:#fff}
+.note{font-size:15px;color:var(--ink-2)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.pair figure{margin:0;min-width:0}
+.pair video{display:block;width:100%;aspect-ratio:16/9;background:#cfd6d9;border-radius:6px}
+.pair figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.pair figcaption b{font-size:19px}
+.big{font:600 15px/1 var(--sans);color:var(--blue);background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin-top:20px}
+.play{width:112px;font:700 16px/1 var(--sans);color:#fff;background:var(--rim);border:0;border-radius:8px;min-height:48px;cursor:pointer}
+.play:hover{background:var(--blue)}
+.time{font-variant-numeric:tabular-nums;font-size:16px;color:var(--ink-2);min-width:6.4em;text-align:right}
+.time b{color:var(--ink)}
+.strip{position:relative;height:48px}
+.cells{position:absolute;inset:13px 0;display:flex;border-radius:4px;overflow:hidden}
+.cells i{display:block;height:100%}
+.cells .s{flex:12;background:var(--rim)}
+.cells .l{flex:33;background:var(--cell);border-right:2px solid var(--sky)}
+.cells .r{background:var(--green)}
+.strip input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.strip input::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:42px;border-radius:4px;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+.strip input::-moz-range-thumb{width:4px;height:38px;border-radius:4px;background:var(--blue);border:2px solid #fff;box-shadow:0 0 0 1px var(--blue)}
+.strip input::-moz-range-track{background:none}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px;font-size:15px;color:var(--ink-2)}
+.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:var(--k)}
+
+/* 슬로건 20개 = 장면 고르기 */
+.list{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}
+.list button{display:grid;grid-template-columns:2.2em 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:left;font:400 16px/1.5 var(--sans);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 8px;min-height:50px;cursor:pointer}
+.list button:hover{background:var(--paper)}
+.list .n{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.list .t{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:15px}
+.list em{font-style:normal;color:var(--ink-2)}
+.list button[aria-current=true]{background:var(--rim);color:#fff;border-color:var(--rim)}
+.list button[aria-current=true] :is(.n,.t,em){color:#cfdae8}
+
+/* 한 문구 12초 */
+.flow{margin-top:44px;display:grid;gap:44px}
+.flow ol{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4vw,18px)}
+.flow img{display:block;width:100%;height:auto;border-radius:6px;background:var(--sky)}
+.flow li p{font-size:16px;line-height:1.55;margin-top:10px;color:var(--ink-2)}
+.flow li b{display:block;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.scroll{overflow-x:auto;margin-top:36px}
+table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:19px;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600;color:var(--ink-2)}
+.c0{width:16%}
+
+.logos{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,24px)}
+.logos video{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:6px;background:var(--sky)}
+.logos h3{margin-top:14px}
+.logos p{font-size:16px;line-height:1.6;color:var(--ink-2);margin-top:4px}
+
+.steps{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3em 15em 1fr;gap:8px 20px;padding-block:22px;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:600 26px/1.2 var(--serif);color:var(--blue)}
+.steps p{color:var(--ink-2)}
+
+.files{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gap)}
+.files a{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none}
+.files a:hover{text-decoration:underline;text-underline-offset:4px}
+.files span{font-weight:400;color:var(--ink-2);white-space:nowrap}
+
+footer{background:var(--rim);color:#fff;padding-block:52px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px;align-items:end}
+footer b{font:600 25px/1.4 var(--serif)}
+footer p{color:#d3dce8;font-size:16px}
+footer a{color:#fff;display:inline-block;padding-block:6px}
+
+@media (max-width:860px){
+  .flow ol,.logos{grid-template-columns:1fr 1fr}
+  .steps li{grid-template-columns:2.4em 1fr}.steps p{grid-column:2}
+}
+@media (max-width:680px){
+  body{font-size:16.5px}
+  .pair,.list,.files{grid-template-columns:1fr}
+  .pair{gap:14px}.pair figcaption{margin-top:6px}
+  .ctl{grid-template-columns:auto 1fr;gap:12px}.strip{grid-column:1/-1;order:3}.time{text-align:right}
+  table,tbody,tr,td,tbody th{display:block;width:auto}
+  thead{display:none}
+  tbody tr{padding-block:18px;border-bottom:1px solid var(--line)}
+  th,td{border:0;padding:0}tbody th{color:var(--ink);font-weight:700;margin-bottom:6px}
+  td+td{margin-top:8px}
+  td::before{content:attr(data-v);display:inline-block;font-weight:700;margin-right:8px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="top"><span><b>프리젠</b> 전광판 영상 제안서</span><span>2026. 12. 31.</span></div>
+  <div class="hero">
+    <h1>같은 15분,<br>두 가지 슬로건</h1>
+    <p class="lead">나은필병원 9층 옥상 ㄴ자 전광판에 올릴 15분 영상을 두 가지로 만들었습니다. 로고 장면과 문구, 순서와 시간은 같고 슬로건을 보여 주는 방식만 다릅니다.</p>
+  </div>
+</header>
+
+<main>
+<div class="watch" id="watch">
+  <div class="wrap">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="보는 자리">
+        <button type="button" data-view="crosswalk" aria-pressed="true">횡단보도에서</button>
+        <button type="button" data-view="front" aria-pressed="false">병원 앞에서</button>
+      </div>
+      <p class="note" id="viewnote">서쪽 교차로 횡단보도, 전광판까지 약 111m</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <video id="v1" muted playsinline controls preload="metadata" poster="media/p1_crosswalk.jpg" src="media/v1_crosswalk.mp4" aria-label="1안 그림 슬로건 15분 영상"></video>
+        <figcaption><b>1안 그림 슬로건</b><button type="button" class="big" data-full="v1">크게 보기</button></figcaption>
+      </figure>
+      <figure>
+        <video id="v2" muted playsinline controls preload="metadata" poster="media/p2_crosswalk.jpg" src="media/v2_crosswalk.mp4" aria-label="2안 지나가는 글씨 15분 영상"></video>
+        <figcaption><b>2안 지나가는 글씨</b><button type="button" class="big" data-full="v2">크게 보기</button></figcaption>
+      </figure>
+    </div>
+    <div class="ctl" id="ctl" hidden>
+      <button type="button" class="play" id="play">재생</button>
+      <div class="strip"><div class="cells" id="cells" aria-hidden="true"></div><input type="range" id="seek" min="0" max="899.9" step="0.1" value="0" aria-label="두 영상의 재생 위치"></div>
+      <p class="time"><b id="now">0:00</b> / 15:00</p>
+    </div>
+    <p class="key" id="key" hidden><span style="--k:var(--rim)">슬로건 12초</span><span style="--k:var(--cell)">로고 33초</span><span style="--k:var(--green)">변신 로봇 로고 33초</span></p>
+    <ol class="list" id="list" aria-label="슬로건 20개. 누르면 두 영상이 그 장면으로 갑니다"></ol>
+    <p class="note" style="margin-top:18px">슬로건을 누르면 두 영상이 함께 그 장면으로 갑니다. 영상에 소리는 없고, 화면의 ‘시안용’ 글자는 전광판에 내보내는 파일에는 들어가지 않습니다.</p>
+  </div>
+</div>
+
+<section id="flow">
+  <div class="wrap">
+    <h2>한 문구가 지나가는 12초</h2>
+    <p class="lead">대표원장님 슬로건 ‘손목 통증’을 두 영상에서 차례로 멈춰 본 모습입니다.</p>
+    <div class="flow">
+      <div>
+        <h3>1안 그림 슬로건</h3>
+        <ol>
+          <li><img src="media/s1_1.jpg" width="720" height="576" loading="lazy" alt="병뚜껑 돌릴 때, 병을 든 사람 그림"><p><b>시작</b>그림과 문구가 한 면씩 나눠 나옵니다.</p></li>
+          <li><img src="media/s1_2.jpg" width="720" height="576" loading="lazy" alt="병뚜껑 돌릴 때 아픈, 손목을 감싼 사람 그림"><p><b>3초</b>증상을 그림의 동작으로 보여 줍니다.</p></li>
+          <li><img src="media/s1_3.jpg" width="720" height="576" loading="lazy" alt="손목 통증"><p><b>5초</b>병명이 한 면을 채웁니다.</p></li>
+          <li><img src="media/s1_4.jpg" width="720" height="576" loading="lazy" alt="진료로 원인을 확인하세요"><p><b>9초</b>안내 문구로 마무리합니다.</p></li>
+        </ol>
+      </div>
+      <div>
+        <h3>2안 지나가는 글씨</h3>
+        <ol>
+          <li><img src="media/s2_1.jpg" width="720" height="576" loading="lazy" alt="병뚜껑, 두 면을 가득 채운 글씨"><p><b>시작</b>낱말 하나가 두 면을 가득 채웁니다.</p></li>
+          <li><img src="media/s2_2.jpg" width="720" height="576" loading="lazy" alt="돌릴 때"><p><b>3초</b>새 낱말이 왼쪽에서 들어와 앞 낱말을 오른쪽으로 밀어냅니다.</p></li>
+          <li><img src="media/s2_3.jpg" width="720" height="576" loading="lazy" alt="손목 통증"><p><b>5초</b>병명이 두 면에 걸쳐 지나갑니다.</p></li>
+          <li><img src="media/s2_4.jpg" width="720" height="576" loading="lazy" alt="손목 통증, 진료로 원인을 확인하세요"><p><b>9초</b>병명과 안내 문구를 한 화면에 모읍니다.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>고르실 때 살펴보실 점</h2>
+    <div class="scroll"><table>
+      <colgroup><col class="c0"><col><col></colgroup>
+      <thead><tr><td></td><th scope="col">1안 그림 슬로건</th><th scope="col">2안 지나가는 글씨</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">화면</th><td data-v="1안">문구 옆에서 사람, 운동 동작, ROSA 로봇 영상이 함께 움직입니다.</td><td data-v="2안">그림 없이 글씨만 나옵니다. 모든 글씨가 왼쪽에서 오른쪽으로 지나갑니다.</td></tr>
+        <tr><th scope="row">글씨 크기</th><td data-v="1안">한 면에 두세 줄이 들어갑니다.</td><td data-v="2안">낱말 하나가 두 면을 채웁니다. 가장 큰 글씨는 실제 높이가 약 6.5m입니다.</td></tr>
+        <tr><th scope="row">색</th><td data-v="1안">슬로건마다 바탕색이 달라 장면이 다채롭습니다.</td><td data-v="2안">크림색과 남색에 강조색 네 가지를 써서 전체가 한 가지 인상입니다.</td></tr>
+        <tr><th scope="row">좋은 점</th><td data-v="1안">어디가 아픈지, 어떤 운동인지 그림으로 바로 압니다.</td><td data-v="2안">글씨가 더 크고, 움직임이 커서 눈에 잘 띕니다.</td></tr>
+        <tr><th scope="row">살펴보실 점</th><td data-v="1안">그림이 차지하는 만큼 글씨 자리가 줄어듭니다.</td><td data-v="2안">어깨 운동과 응급 순서도 그림 없이 글로만 전합니다.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <h2>15분 가운데 11분은 로고 장면입니다</h2>
+    <p class="lead">슬로건 12초가 끝날 때마다 로고 장면이 33초씩, 모두 스무 번 나옵니다. 두 영상에 똑같이 들어 있습니다.</p>
+    <ul class="logos">
+      <li><video muted loop playsinline preload="none" poster="media/logo1.jpg" data-src="media/logo1.mp4" aria-label="우주 로고 장면"></video><h3>우주</h3><p>병원 이름이 전광판 모서리를 따라 돌아갑니다. 여섯 번 나옵니다.</p></li>
+      <li><video muted loop playsinline preload="none" poster="media/logo2.jpg" data-src="media/logo2.mp4" aria-label="하늘과 노란 고양이 로고 장면"></video><h3>하늘과 노란 고양이</h3><p>구름 위 황금알에서 로고가 솟아오릅니다. 여섯 번 나옵니다.</p></li>
+      <li><video muted loop playsinline preload="none" poster="media/logo3.jpg" data-src="media/logo3.mp4" aria-label="서재와 은색 고양이 로고 장면"></video><h3>서재와 은색 고양이</h3><p>책 위를 걷는 고양이 뒤로 로고와 이름이 보입니다. 여섯 번 나옵니다.</p></li>
+      <li><video muted loop playsinline preload="none" poster="media/logo4.jpg" data-src="media/logo4.mp4" aria-label="변신 로봇 로고 장면"></video><h3>변신 로봇</h3><p>로고가 로봇으로 변해 손을 흔들고 다시 로고가 됩니다. 두 번 나옵니다.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>정해 주시면 이렇게 마무리합니다</h2>
+    <ol class="steps">
+      <li><h3>영상 고르기</h3><p>1안과 2안 가운데 하나를 골라 주세요. 두 영상은 장면 시간이 같아서, 슬로건마다 1안과 2안을 섞어 쓸 수도 있습니다.</p></li>
+      <li><h3>대표원장님 슬로건 문구 확정</h3><p>지금 들어간 대표원장님 슬로건 11개는 확정 전 문구입니다. 정해진 문구를 주시면 같은 방식으로 바꿔 넣습니다.</p></li>
+      <li><h3>전광판에서 확인</h3><p>실제 전광판에 띄워 밝기와 색, 글씨가 보이는 정도를 함께 보고 고칩니다.</p></li>
+      <li><h3>최종 파일 전달</h3><p>‘시안용’ 글자가 없는 2,500×1,250 화면 크기의 15분 영상과, 장면마다 시작 시각을 적은 구간표를 드립니다.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="files">
+  <div class="wrap">
+    <h2>영상 내려받기</h2>
+    <p class="lead">큰 화면으로 보실 때는 아래 파일이 더 또렷합니다. 모두 15분, 1920×1080입니다.</p>
+    <div class="files">
+      <a href="https://github.com/seraph0153/naeun-led-final-b9bbb56d/releases/download/v91/naeunpil_LED_15min_1_picture_crosswalk_1080p.mp4">1안, 횡단보도에서 <span>126MB</span></a>
+      <a href="https://github.com/seraph0153/naeun-led-final-b9bbb56d/releases/download/v91/naeunpil_LED_15min_2_passing_crosswalk_1080p.mp4">2안, 횡단보도에서 <span>128MB</span></a>
+      <a href="https://github.com/seraph0153/naeun-led-final-b9bbb56d/releases/download/v91/naeunpil_LED_15min_1_picture_front_1080p.mp4">1안, 병원 앞에서 <span>147MB</span></a>
+      <a href="https://github.com/seraph0153/naeun-led-final-b9bbb56d/releases/download/v91/naeunpil_LED_15min_2_passing_front_1080p.mp4">2안, 병원 앞에서 <span>149MB</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>프리젠 라스랍 팀장</b>
+    <p><a href="tel:010-4276-0153">010-4276-0153</a><br><a href="mailto:rahangel77@gmail.com">rahangel77@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+const S=[['바른 움직임, 나은 미래'],['손목 통증','병뚜껑 돌릴 때 아픈, 진료로 원인을 확인하세요'],['가벼운 걸음, 가벼운 일상'],['손 저림','밤마다 반복되는, 전문의와 상담하세요'],['맞잡은 손, 함께 걷는 삶'],['테니스 엘보','컵 들기도 힘든, 예방이 최선입니다'],['Feel Good, Feel Better! 오늘도 웃는 하루!'],['어깨 통증','밤마다 심해지는, 회전근개 손상을 확인하세요'],['회전근개 손상 예방 운동','어깨를 지키는 4가지 동작'],['움직임이 건강이다'],['ROSA 로봇 인공관절 수술','인공관절, 내 무릎처럼'],['큰 행복은 작은 손에서부터'],['허리 디스크 수술','정밀하고 안전하게'],['하루 만 보 걷기 실천'],['관절건강, 함께 해요!'],['무릎 아파도 걸어야 할까?','내 무릎에 맞는 운동과 치료'],['바른자세 평생건강'],['손가락 절단 사고 시','당황하지 말고 이것만 기억하세요'],['함께 여는 희망'],['족저근막염','걷기 힘든 통증, 무시하다간 허리까지']];
+const $=i=>document.getElementById(i),a=$('v1'),b=$('v2'),seek=$('seek'),P=45,mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let want=!still,view='crosswalk',drag=false,lastFix=0,pend=null;
+for(const v of[a,b])v.removeAttribute('controls');$('ctl').hidden=false;$('key').hidden=false;
+$('cells').innerHTML=S.map((_,i)=>`<i class="s"></i><i class="l${i%10===9?' r':''}"></i>`).join('');
+$('list').innerHTML=S.map((s,i)=>`<li><button type="button" data-i="${i}"><span class="n">${i+1}</span><span>${s[0]}${s[1]?` <em>${s[1]}</em>`:''}</span><span class="t">${mmss(i*P)}</span></button></li>`).join('');
+const items=[...document.querySelectorAll('#list button')];
+function run(){for(const v of[a,b]){const p=want?v.play():v.pause();if(p&&p.catch)p.catch(()=>{})}$('play').textContent=want?'멈춤':'재생';}
+function go(t){pend=t;for(const v of[a,b])if(v.readyState>0)v.currentTime=t;show(t);}
+function show(t){$('now').textContent=mmss(t);if(!drag)seek.value=t;seek.setAttribute('aria-valuetext',mmss(t));const k=Math.min(19,Math.floor(t/P+.002));items.forEach((q,i)=>i===k?q.setAttribute('aria-current','true'):q.removeAttribute('aria-current'));}
+for(const v of[a,b])v.addEventListener('loadedmetadata',()=>{if(pend!=null&&Math.abs(v.currentTime-pend)>.2)v.currentTime=pend;});
+a.addEventListener('timeupdate',()=>{if(drag||a.seeking)return;pend=a.currentTime;show(a.currentTime);const n=performance.now();if(!b.seeking&&b.readyState>1&&Math.abs(b.currentTime-a.currentTime)>.2&&n-lastFix>1500){lastFix=n;b.currentTime=a.currentTime+(a.paused?0:.06);}});
+a.addEventListener('ended',()=>{go(0);run();});
+$('play').onclick=()=>{want=!want;run();};
+seek.addEventListener('input',()=>{drag=true;show(+seek.value);});
+seek.addEventListener('change',()=>{drag=false;go(+seek.value);if(want)run();});
+$('list').onclick=e=>{const q=e.target.closest('button');if(!q)return;go(q.dataset.i*P+.05);want=true;run();$('watch').scrollIntoView({block:'start',behavior:still?'auto':'smooth'});};
+document.querySelectorAll('[data-view]').forEach(q=>q.onclick=()=>{if(q.dataset.view===view)return;view=q.dataset.view;const t=a.currentTime||pend||0;pend=t;document.querySelectorAll('[data-view]').forEach(z=>z.setAttribute('aria-pressed',String(z===q)));
+  $('viewnote').textContent=view==='front'?'병원 앞 길, 전광판까지 약 78m':'서쪽 교차로 횡단보도, 전광판까지 약 111m';
+  [a,b].forEach((v,i)=>{v.poster=`media/p${i+1}_${view}.jpg`;v.src=`media/v${i+1}_${view}.mp4`;v.load();});run();});
+document.querySelectorAll('[data-full]').forEach(q=>q.onclick=()=>{const v=$(q.dataset.full);if(v.requestFullscreen){v.requestFullscreen().catch(()=>{});}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();});
+document.addEventListener('fullscreenchange',()=>{for(const v of[a,b])v.controls=document.fullscreenElement===v;});
+show(0);
+// 화면에 보일 때만 재생
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(!on){a.pause();b.pause();}else if(want)run();},{threshold:.15}).observe(document.querySelector('.pair'));
+const lo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(still)return;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else if(v.src)v.pause();}),{threshold:.25});
+document.querySelectorAll('.logos video').forEach(v=>lo.observe(v));
+$('play').textContent=want?'멈춤':'재생';
+</script>
+</body>
+</html>
